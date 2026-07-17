@@ -35,16 +35,16 @@ The same skill is packaged twice, once per platform:
 
 ## Repo layout
 
-The extracted source of each package lives under `src/`, in a folder named after the archive it
-builds, so changes are reviewable as plain diffs:
+The extracted source of each package lives under `src/`, so changes are reviewable as plain
+diffs:
 
 ```
-├── foundry-claude.skill          # packaged Claude build (zip)
-├── foundry-codex-skill.zip       # packaged Codex build (zip)
+├── foundry-claude.skill        # packaged Claude build (zip)
+├── foundry-codex-skill.zip     # packaged Codex build (zip)
 └── src/
-    ├── foundry-claude.skill/     # source of the Claude build
+    ├── foundry-claude/         # source of the Claude build
     │   └── foundry/…
-    └── foundry-codex-skill.zip/  # source of the Codex build
+    └── foundry-codex-skill/    # source of the Codex build
         └── foundry/…
 ```
 
@@ -113,8 +113,8 @@ Each package is a plain zip of a `foundry/` folder. To rebuild after editing the
 `src/`, from the repo root:
 
 ```sh
-(cd src/foundry-claude.skill    && zip -rq ../../foundry-claude.skill foundry -x '*.DS_Store')
-(cd src/foundry-codex-skill.zip && zip -rq ../../foundry-codex-skill.zip foundry -x '*.DS_Store')
+(cd src/foundry-claude      && zip -rq ../../foundry-claude.skill foundry -x '*.DS_Store')
+(cd src/foundry-codex-skill && zip -rq ../../foundry-codex-skill.zip foundry -x '*.DS_Store')
 ```
 
 (Delete the old archive first if you want a clean rebuild rather than an in-place update.)
