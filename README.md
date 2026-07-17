@@ -33,6 +33,21 @@ The same skill is packaged twice, once per platform:
 - **Keeps the mentor in the loop.** At every milestone completion it drafts (never sends) an update
   email to the founder's mentor or accountability partner.
 
+## Repo layout
+
+The extracted source of each package lives under `src/`, in a folder named after the archive it
+builds, so changes are reviewable as plain diffs:
+
+```
+├── foundry-claude.skill          # packaged Claude build (zip)
+├── foundry-codex-skill.zip       # packaged Codex build (zip)
+└── src/
+    ├── foundry-claude.skill/     # source of the Claude build
+    │   └── foundry/…
+    └── foundry-codex-skill.zip/  # source of the Codex build
+        └── foundry/…
+```
+
 ## What's inside each package
 
 ```
@@ -94,11 +109,15 @@ interviews) happens away from the keyboard.
 
 ## Repacking after edits
 
-Each package is a plain zip of the `foundry/` folder. To rebuild after editing the source:
+Each package is a plain zip of a `foundry/` folder. To rebuild after editing the source under
+`src/`, from the repo root:
 
 ```sh
-zip -r foundry-claude.skill foundry/          # from the folder containing foundry/
+(cd src/foundry-claude.skill    && zip -rq ../../foundry-claude.skill foundry -x '*.DS_Store')
+(cd src/foundry-codex-skill.zip && zip -rq ../../foundry-codex-skill.zip foundry -x '*.DS_Store')
 ```
+
+(Delete the old archive first if you want a clean rebuild rather than an in-place update.)
 
 Keep the two builds in sync when editing shared content — the SKILL.md files differ only in the
 platform-specific points listed above.

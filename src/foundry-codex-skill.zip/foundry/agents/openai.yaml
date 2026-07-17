@@ -1,0 +1,4 @@
+interface:
+  display_name: "Foundry"
+  short_description: "Evidence-driven founder discovery coach"
+  default_prompt: "Use $foundry to guide me through customer discovery for a new venture."
