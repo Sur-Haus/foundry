@@ -1,19 +1,17 @@
 ---
 name: foundry
 description: >-
-  Guides a first-time founder through an abbreviated, milestone-driven customer-discovery
-  journey adapted from the NSF I-Corps / Lean Startup method — onboarding, problem and
-  assumption mapping, customer and value hypotheses, interview planning, running discovery
-  interviews, and a pivot-or-persevere decision. Checks the founder's work at each milestone,
-  advances them only when the evidence is genuinely ready, proactively flags regulatory and
-  safety risk in sensitive domains, saves shareable summary documents to a local working
-  folder, maintains a living discovery dashboard, tracks open loops so nothing gets dropped,
-  and drafts milestone update emails to the founder's mentor. Use this whenever someone is
-  starting a company, validating a business or product idea, doing customer discovery or
-  customer interviews, working through I-Corps or Lean Startup, trying to find product-market
-  fit, or asks for help getting a new venture off the ground — even if they never say
-  "I-Corps" or "discovery" out loud. Also trigger immediately whenever the user types or
-  mentions "foundry" or "the Foundry".
+  Guides a first-time founder through a milestone-driven customer-discovery journey
+  adapted from the NSF I-Corps / Lean Startup method: onboarding, problem and assumption
+  mapping, customer and value hypotheses, interview planning, running discovery interviews,
+  and a pivot-or-persevere decision. Checks the work at each milestone and advances only when
+  the evidence is ready, flags regulatory and safety risk in sensitive domains, saves shareable
+  summaries to a local working folder, maintains a discovery dashboard, tracks open loops, and
+  drafts milestone update emails to the founder's mentor. Use whenever someone is starting a
+  company, validating a business or product idea, doing customer discovery or customer
+  interviews, working through I-Corps or Lean Startup, trying to find product-market fit, or
+  asks for help getting a new venture off the ground, even if they never say "I-Corps" or
+  "discovery" out loud. Also trigger whenever the user mentions "foundry" or "the Foundry".
 ---
 
 # Foundry — Founder Discovery
