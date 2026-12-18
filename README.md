@@ -1,123 +1,93 @@
-# Foundry — Founder Discovery Skill
+# Foundry: from finished study to wider use
 
-Foundry is an agent skill that turns Claude (or ChatGPT/Codex) into a milestone-driven
-customer-discovery coach for first-time founders. It adapts the NSF I-Corps / Steve Blank /
-Lean Startup method into an abbreviated, guided path a founder can walk over days or weeks —
-from a raw idea to an evidence-backed pivot-or-persevere decision.
+Foundry is an agent skill that turns Claude (or ChatGPT/Codex) into a coach for research teams
+taking software from a finished study to wider use: an **effectiveness trial**, a **general
+rollout** as a standard intervention, or a **public service**. It adapts the NSF I-Corps
+customer-discovery method to translation, where the "customers" are the people who would adopt,
+run, use and fund the software after the study ends.
 
-The same skill is packaged twice, once per platform:
+It's a standard [Agent Skills](https://agentskills.io) folder, so the same files work in Claude,
+ChatGPT, Codex, Cursor, GitHub Copilot, Gemini CLI and other tools that follow the standard.
 
-| Package | Platform | Format |
-|---|---|---|
-| `foundry-claude.skill` | Claude (Claude Code, Claude desktop / Cowork) | Claude Agent Skill (zip) |
-| `foundry-codex-skill.zip` | OpenAI Codex / ChatGPT | Codex skill (zip, with `agents/openai.yaml`) |
+## Get started
+
+**Easiest: start from a link.** These open a new chat with a setup prompt already typed in. Press
+send and the assistant reads the skill from this repo, installs it if the app allows, and starts
+the first session. Web access needs to be on.
+
+- [Start in Claude](https://claude.ai/new?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+- [Start in the Claude desktop app](claude://claude.ai/new?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+- [Start in ChatGPT](https://chatgpt.com/?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+
+The prompt, if you'd rather paste it yourself:
+
+> Please set me up with Foundry, a free coaching skill from Sür Haus for taking research software from a finished study to wider use. Read the skill at https://github.com/Sur-Haus/foundry/tree/main/skills/foundry, starting with SKILL.md (raw: https://raw.githubusercontent.com/Sur-Haus/foundry/main/skills/foundry/SKILL.md) and the reference files it points to. If this app lets you save or install skills, set it up as a skill for me. If it doesn't, tell me the simplest way to keep using it here. Then start Foundry's first session with me.
+
+**Upload it.** Download [`foundry.zip`](foundry.zip).
+
+- *Claude (web and desktop):* Plugins (or Customize → Skills) → Add → Upload, and choose the zip.
+  "Create and edit files" must be on in Settings.
+- *ChatGPT (Business, Enterprise, Edu):* Plugins → Skills → Create → Upload from your computer.
+  Personal plans can't upload skills yet; use the link above instead.
+
+**Coding agents (Claude Code, Codex, Cursor and others):**
+
+```sh
+npx skills add Sur-Haus/foundry
+```
+
+or copy `skills/foundry/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
 
 ## What the skill does
 
-- **Runs a six-milestone discovery journey** — problem & assumption mapping, customer and
-  value hypotheses, a non-leading interview plan, real-world interviews ("get out of the
-  building"), evidence synthesis with an explicit pivot-or-persevere call, and a smallest-next-test
-  solution hypothesis — with an optional consolidated summary at the end.
-- **Gates on evidence, not enthusiasm.** Each milestone has a readiness gate, and the skill runs a
-  written self-check before passing one. A founder can't talk their way through a gate; only new
-  evidence moves the verdict.
-- **Coaches like a mentor, not a cheerleader.** Every milestone is a homework loop: assignment →
-  founder does the work (often away from the keyboard) → review, critique, and grade.
-- **Flags regulatory and safety risk proactively.** A domain-risk scan (health data, money, minors,
-  safety-critical systems, …) runs at onboarding and again as the customer segment sharpens; risks
-  land on the assumption map by name and every later experiment is checked against them.
-- **Maintains a persistent local workspace.** The founder's folder holds a rolling context file, a
-  status tracker, a founder-facing dashboard, numbered per-milestone documents, and an enforced
-  Open Loops / Untested Assumptions register — so a brand-new session picks up exactly where the
-  last one left off and nothing gets silently dropped.
-- **Keeps the mentor in the loop.** At every milestone completion it drafts (never sends) an update
-  email to the founder's mentor or accountability partner.
+- **Starts with a friendly first session.** One question at a time about the team, the study and
+  the software; reads the paper or protocol instead of quizzing; sets up the working folder once
+  there's something worth saving; and ends with a shareable translation snapshot.
+- **Runs six evidence-gated milestones**: translation map (what the study proved versus what wider
+  use assumes), adopter and value hypotheses, stakeholder interview plan, getting out of the lab,
+  choosing the path, and the smallest next step. A gate passes only on new evidence, after a
+  written self-check.
+- **Keeps a top-level view.** A "conductor" keeps one Status block (path, milestone, stage, next
+  action and owner, what it's waiting on, health), runs the same check at the start of every
+  session (time since last session, anything stale, open loops), and applies a common-sense pass
+  before setting any work.
+- **Flags risk early.** A domain-risk scan covers device regulation, HIPAA, research versus
+  quality improvement, public-sector security and accessibility review, university ownership and
+  duty of care. A software-readiness checklist asks whether the code can run without the study
+  team.
+- **Keeps a local workspace.** `FOUNDRY.md` with the Status block and open-loops register, a
+  team-facing dashboard rebuilt from it, a README, and numbered milestone documents, so a new
+  session picks up exactly where the last one left off.
+- **Keeps the team on track between sessions.** With their OK, it ends each session with a short
+  recap email and an all-day calendar check-in with a friendly, personal title (or an `.ics` file
+  when no calendar is connected).
+- **Optional partner updates.** If the team names a chair, mentor or collaborator, it drafts (never
+  sends) short milestone updates.
 
 ## Repo layout
 
-The extracted source of each package lives under `src/`, so changes are reviewable as plain
-diffs:
-
 ```
-├── foundry-claude.skill        # packaged Claude build (zip)
-├── foundry-codex-skill.zip     # packaged Codex build (zip)
-└── src/
-    ├── foundry-claude/         # source of the Claude build
-    │   └── foundry/…
-    └── foundry-codex-skill/    # source of the Codex build
-        └── foundry/…
+├── build.py                 # validates the skill and writes foundry.zip
+├── foundry.zip              # the skill folder, zipped for upload (generated)
+└── skills/foundry/          # the skill itself, in the standard layout
+    ├── SKILL.md
+    ├── agents/openai.yaml   # display name and $foundry prompt for Codex/ChatGPT
+    ├── references/          # translation map, domain risk, interviews, next steps,
+    │                        # software readiness, session wrap-up, partner updates
+    └── assets/              # templates for FOUNDRY.md, DASHBOARD.md, README.md
 ```
 
-## What's inside each package
+## Building after edits
 
-```
-foundry/
-├── SKILL.md                          # the skill itself — philosophy, session loop, milestones, gates
-├── references/
-│   ├── assumption-elements.md        # flexible assumption map (replaces the rigid 9-box canvas)
-│   ├── domain-risk.md                # regulated/sensitive-domain screening guide
-│   ├── interview-craft.md            # non-leading interview technique
-│   ├── prototype-options.md          # smallest-test menu (landing page, concierge, Wizard-of-Oz, …)
-│   └── mentor-updates.md             # mentor touchpoint email guidance
-├── assets/
-│   ├── CLAUDE-template.md            # rolling context file template (FOUNDRY-template.md in the Codex build)
-│   ├── discovery-tracker-template.md # milestone status tracker template
-│   ├── dashboard-template.md         # founder-facing dashboard template
-│   └── workspace-README-template.md  # explains the workspace folder to the founder
-└── agents/openai.yaml                # Codex package only — display name & default $foundry prompt
-```
-
-## Differences between the two builds
-
-The method, milestones, gates, and references are identical. The builds differ only in
-platform plumbing:
-
-- **Rolling context file name.** The Claude build uses `CLAUDE.md` (auto-loaded by Claude Code /
-  Cowork); the Codex build uses `FOUNDRY.md` and reads it explicitly each session.
-- **Invocation.** The Claude build triggers on any mention of "foundry" or on
-  discovery/venture-validation intent; the Codex build additionally registers a `$foundry`
-  mention via `agents/openai.yaml`.
-- **Platform wording.** Workspace-setup instructions and the prototype-options menu reference the
-  native platform (Claude Skill vs. Codex Skill, Cowork vs. Codex desktop/CLI).
-
-## Installing
-
-**Claude desktop / claude.ai (Cowork):** upload `foundry-claude.skill` under
-Settings → Capabilities → Skills.
-
-**Claude Code:** unzip the package into your skills directory —
+Edit `skills/foundry/`, then from the repo root:
 
 ```sh
-unzip foundry-claude.skill -d ~/.claude/skills/        # personal
-# or, per project:
-unzip foundry-claude.skill -d <project>/.claude/skills/
+python3 build.py           # checks name, description length, referenced files; writes foundry.zip
+python3 build.py --check   # checks only
 ```
-
-Then just mention "foundry" (or start talking about validating a startup idea) in a session.
-
-**Codex / ChatGPT:** unzip `foundry-codex-skill.zip` into your Codex skills directory (e.g.
-`~/.codex/skills/`), or install it wherever your Codex/ChatGPT surface accepts skill packages.
-Invoke it with `$foundry`.
 
 ## Using it
 
-Point the agent at an empty working folder and say "foundry." Onboarding sets up the workspace
-(tracker, context file, dashboard, README) and captures the problem in the founder's own words;
-each subsequent session rehydrates from the folder, recaps open loops, and works one milestone as
-a homework loop. Expect roughly one milestone per session — the real work (especially the
-interviews) happens away from the keyboard.
-
-## Repacking after edits
-
-Each package is a plain zip of a `foundry/` folder. To rebuild after editing the source under
-`src/`, from the repo root:
-
-```sh
-(cd src/foundry-claude      && zip -rq ../../foundry-claude.skill foundry -x '*.DS_Store')
-(cd src/foundry-codex-skill && zip -rq ../../foundry-codex-skill.zip foundry -x '*.DS_Store')
-```
-
-(Delete the old archive first if you want a clean rebuild rather than an in-place update.)
-
-Keep the two builds in sync when editing shared content — the SKILL.md files differ only in the
-platform-specific points listed above.
+Open an empty working folder and say "foundry", or just start talking about taking your study's
+software further. Expect several sessions over two to four months; the real work, especially the
+conversations with adopters, happens between them. Ask "where are we?" at any time.
