@@ -6,12 +6,37 @@ rollout** as a standard intervention, or a **public service**. It adapts the NSF
 customer-discovery method to translation, where the "customers" are the people who would adopt,
 run, use and fund the software after the study ends.
 
-The same skill is packaged twice, built from one shared source:
+It's a standard [Agent Skills](https://agentskills.io) folder, so the same files work in Claude,
+ChatGPT, Codex, Cursor, GitHub Copilot, Gemini CLI and other tools that follow the standard.
 
-| Package | Platform | Format |
-|---|---|---|
-| `foundry-claude.skill` | Claude (Claude Code, Claude desktop / Cowork) | Claude Agent Skill (zip) |
-| `foundry-codex-skill.zip` | OpenAI Codex / ChatGPT | Codex skill (zip, with `agents/openai.yaml`) |
+## Get started
+
+**Easiest: start from a link.** These open a new chat with a setup prompt already typed in. Press
+send and the assistant reads the skill from this repo, installs it if the app allows, and starts
+the first session. Web access needs to be on.
+
+- [Start in Claude](https://claude.ai/new?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+- [Start in the Claude desktop app](claude://claude.ai/new?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+- [Start in ChatGPT](https://chatgpt.com/?q=Please%20set%20me%20up%20with%20Foundry%2C%20a%20free%20coaching%20skill%20from%20S%C3%BCr%20Haus%20for%20taking%20research%20software%20from%20a%20finished%20study%20to%20wider%20use.%20Read%20the%20skill%20at%20https%3A%2F%2Fgithub.com%2FSur-Haus%2Ffoundry%2Ftree%2Fmain%2Fskills%2Ffoundry%2C%20starting%20with%20SKILL.md%20%28raw%3A%20https%3A%2F%2Fraw.githubusercontent.com%2FSur-Haus%2Ffoundry%2Fmain%2Fskills%2Ffoundry%2FSKILL.md%29%20and%20the%20reference%20files%20it%20points%20to.%20If%20this%20app%20lets%20you%20save%20or%20install%20skills%2C%20set%20it%20up%20as%20a%20skill%20for%20me.%20If%20it%20doesn%27t%2C%20tell%20me%20the%20simplest%20way%20to%20keep%20using%20it%20here.%20Then%20start%20Foundry%27s%20first%20session%20with%20me.)
+
+The prompt, if you'd rather paste it yourself:
+
+> Please set me up with Foundry, a free coaching skill from Sür Haus for taking research software from a finished study to wider use. Read the skill at https://github.com/Sur-Haus/foundry/tree/main/skills/foundry, starting with SKILL.md (raw: https://raw.githubusercontent.com/Sur-Haus/foundry/main/skills/foundry/SKILL.md) and the reference files it points to. If this app lets you save or install skills, set it up as a skill for me. If it doesn't, tell me the simplest way to keep using it here. Then start Foundry's first session with me.
+
+**Upload it.** Download [`foundry.zip`](foundry.zip).
+
+- *Claude (web and desktop):* Plugins (or Customize → Skills) → Add → Upload, and choose the zip.
+  "Create and edit files" must be on in Settings.
+- *ChatGPT (Business, Enterprise, Edu):* Plugins → Skills → Create → Upload from your computer.
+  Personal plans can't upload skills yet; use the link above instead.
+
+**Coding agents (Claude Code, Codex, Cursor and others):**
+
+```sh
+npx skills add Sur-Haus/foundry
+```
+
+or copy `skills/foundry/` into `~/.claude/skills/` (Claude Code) or `~/.agents/skills/` (Codex).
 
 ## What the skill does
 
@@ -30,75 +55,39 @@ The same skill is packaged twice, built from one shared source:
   quality improvement, public-sector security and accessibility review, university ownership and
   duty of care. A software-readiness checklist asks whether the code can run without the study
   team.
-- **Keeps a local workspace.** A context file with the Status block and open-loops register, a
+- **Keeps a local workspace.** `FOUNDRY.md` with the Status block and open-loops register, a
   team-facing dashboard rebuilt from it, a README, and numbered milestone documents, so a new
   session picks up exactly where the last one left off.
+- **Keeps the team on track between sessions.** With their OK, it ends each session with a short
+  recap email and an all-day calendar check-in with a friendly, personal title (or an `.ics` file
+  when no calendar is connected).
 - **Optional partner updates.** If the team names a chair, mentor or collaborator, it drafts (never
   sends) short milestone updates.
 
 ## Repo layout
 
 ```
-├── build.py                      # builds both packages from src/foundry/
-├── foundry-claude.skill          # packaged Claude build (zip, generated)
-├── foundry-codex-skill.zip       # packaged Codex build (zip, generated)
-├── platforms/
-│   └── codex/agents/openai.yaml  # files added only to the Codex build
-└── src/foundry/                  # the one shared source
+├── build.py                 # validates the skill and writes foundry.zip
+├── foundry.zip              # the skill folder, zipped for upload (generated)
+└── skills/foundry/          # the skill itself, in the standard layout
     ├── SKILL.md
-    ├── references/
-    │   ├── assumption-elements.md  # translation-map building blocks
-    │   ├── domain-risk.md          # regulatory and sensitive-domain screen
-    │   ├── interview-craft.md      # non-leading stakeholder conversations
-    │   ├── next-step-options.md    # Milestone 6 menu (pilot, hybrid trial, release, …)
-    │   ├── software-readiness.md   # can the code run without the study team?
-    │   └── partner-updates.md      # optional accountability-partner drafts
-    └── assets/
-        ├── context-template.md        # becomes CLAUDE.md / FOUNDRY.md in the team's folder
-        ├── dashboard-template.md
-        └── workspace-README-template.md
+    ├── agents/openai.yaml   # display name and $foundry prompt for Codex/ChatGPT
+    ├── references/          # translation map, domain risk, interviews, next steps,
+    │                        # software readiness, session wrap-up, partner updates
+    └── assets/              # templates for FOUNDRY.md, DASHBOARD.md, README.md
 ```
-
-## How the two builds differ
-
-Only in platform plumbing, all defined in `PLATFORMS` in `build.py`:
-
-- **Context file name**: `CLAUDE.md` (auto-loaded by Claude Code / Cowork) vs `FOUNDRY.md` (read
-  explicitly by Codex).
-- **Description and invocation**: the Codex build also registers `$foundry` via
-  `agents/openai.yaml`.
-- **Platform wording**: folder setup and the AI-prototype option name.
-
-Shared text marks these spots with `{{KEY}}`. The build fails on any unresolved or unknown key and
-on a description over 1,024 characters, so the builds can't drift apart.
 
 ## Building after edits
 
-Edit `src/foundry/` (and `build.py` for platform differences), then from the repo root:
+Edit `skills/foundry/`, then from the repo root:
 
 ```sh
-python3 build.py           # rebuilds both packages (unpacked copies land in build/, git-ignored)
-python3 build.py --check   # verify only, writes nothing
+python3 build.py           # checks name, description length, referenced files; writes foundry.zip
+python3 build.py --check   # checks only
 ```
-
-## Installing
-
-**Claude desktop / claude.ai (Cowork):** upload `foundry-claude.skill` under
-Settings → Capabilities → Skills.
-
-**Claude Code:** unzip the package into your skills directory:
-
-```sh
-unzip foundry-claude.skill -d ~/.claude/skills/        # personal
-# or, per project:
-unzip foundry-claude.skill -d <project>/.claude/skills/
-```
-
-**Codex / ChatGPT:** unzip `foundry-codex-skill.zip` into your Codex skills directory (e.g.
-`~/.codex/skills/`). Invoke it with `$foundry`.
 
 ## Using it
 
 Open an empty working folder and say "foundry", or just start talking about taking your study's
-software further. Expect a few sessions over a few weeks; the real work, especially the
+software further. Expect several sessions over two to four months; the real work, especially the
 conversations with adopters, happens between them. Ask "where are we?" at any time.

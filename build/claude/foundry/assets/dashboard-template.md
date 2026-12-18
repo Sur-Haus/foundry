@@ -1,7 +1,7 @@
 # [Software name]: from study to wider use
 
 <!--
-The team-facing view. Rebuilt from the Status block in {{CONTEXT_FILE}} whenever it changes, in the
+The team-facing view. Rebuilt from the Status block in CLAUDE.md whenever it changes, in the
 same turn. Describes things as they stand TODAY.
 -->
 

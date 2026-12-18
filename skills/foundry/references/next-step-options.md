@@ -61,7 +61,7 @@ new, against `software-readiness.md`.
 - **Evidence:** a named sponsor inside the agency, a path through its security and accessibility
   review, a budget or grant line.
 
-### {{AI_PROTOTYPE}}, explainer or demo
+### AI skill prototype, explainer or demo
 - **Tests:** comprehension and appetite when the software is hard to show, or a cheap preview of a
   changed workflow.
 - **Cost:** days; a short video, one-pager or an AI prototype of the new workflow.
