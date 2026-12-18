@@ -1,4 +1,0 @@
-interface:
-  display_name: "Foundry"
-  short_description: "Take research software from a finished study to wider use"
-  default_prompt: "Use $foundry to help my team take our study's software toward wider use."
