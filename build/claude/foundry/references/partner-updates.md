@@ -9,7 +9,7 @@ if no partner was named, skip it, and don't ask again more than once.
 Produce the email and hand it to the team. Do **not** send it, and do **not** add the partner as
 a recipient to anything automatically, even if tools that could send mail are available. The team
 reviews, edits and sends from their own account. Pull the partner's name and email from
-`{{CONTEXT_FILE}}` so the draft is ready to go.
+`CLAUDE.md` so the draft is ready to go.
 
 ## Touchpoint 1: milestone update (at each completion from Milestone 1 on, if a partner is named)
 

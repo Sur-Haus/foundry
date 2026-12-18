@@ -1,4 +1,4 @@
-# {{CONTEXT_FILE}}: Foundry context
+# FOUNDRY.md: Foundry context
 
 <!--
 Foundry's memory for this team. Every session reads the Status block first, works out how long
